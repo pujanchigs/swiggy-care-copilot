@@ -1,0 +1,23 @@
+"""Sentences written separately from the training templates, to test the classifier honestly."""
+UNSEEN = [
+    ("fries never arrived with the rest of the meal", "missing_item"),
+    ("there should be two drinks but only one came", "missing_item"),
+    ("the bag had no dessert in it", "missing_item"),
+    ("i asked for veg and they gave chicken", "wrong_item"),
+    ("received someone else's parcel", "wrong_item"),
+    ("the size of the pizza is not what i selected", "wrong_item"),
+    ("rider has been stuck at the same spot for ages", "late_delivery"),
+    ("it is 50 minutes past the expected time", "late_delivery"),
+    ("can you track my parcel", "late_delivery"),
+    ("money got cut from my bank but no order", "payment_failed"),
+    ("paid twice for a single meal", "payment_failed"),
+    ("my card got declined while paying", "payment_failed"),
+    ("the hotel has still not approved my order", "order_not_confirmed"),
+    ("status shows waiting for restaurant since long", "order_not_confirmed"),
+    ("the curry smells rotten", "food_quality"),
+    ("there was an insect inside the rice", "food_quality"),
+    ("soup spilled all over the bag", "food_quality"),
+    ("you promised to return my money last week", "refund_status"),
+    ("has my refund been processed", "refund_status"),
+    ("amount not credited back after cancellation", "refund_status"),
+]
