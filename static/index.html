@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Care Co-pilot</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:960px;margin:0 auto;padding:16px;background:#fafafa;color:#222}
+ main{display:flex;gap:16px;flex-wrap:wrap} section{flex:1;min-width:300px}
+ #log{height:420px;overflow-y:auto;background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px}
+ .m{white-space:pre-wrap;padding:8px 12px;border-radius:8px;margin:6px 0;background:#eee}
+ .me{background:#fc8019;color:#fff;margin-left:20%}
+ form{display:flex;gap:8px;margin-top:8px} input{flex:1;padding:10px} button{padding:10px 16px}
+ pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h2>Care Co-pilot <small>(student demo)</small></h2>
+<p>Sample order ID: <b id="sample"></b></p>
+<main>
+ <section>
+  <div id="log"></div>
+  <form id="f"><input id="msg" placeholder="e.g. one item is missing from my order" autocomplete="off" maxlength="500"><button>Send</button></form>
+ </section>
+ <section><h3>Agent view (hidden from the customer in a real app)</h3><pre id="info">No ticket yet.</pre></section>
+</main>
+<script>
+const session = Math.random().toString(36).slice(2);
+const $ = id => document.getElementById(id);
+function add(text, cls){ const d=document.createElement('div'); d.className='m '+cls; d.textContent=text; $('log').appendChild(d); $('log').scrollTop=1e9; }
+fetch('/sample-order').then(r=>r.json()).then(d=>$('sample').textContent=d.order_id);
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const message = $('msg').value.trim(); if(!message) return;
+  $('msg').value=''; add(message,'me');
+  try{
+    const r = await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,message})});
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json(); add(d.reply,'');
+    if(d.internal) $('info').textContent = JSON.stringify(d.internal,null,2);
+  }catch(err){ add('Server error. Check the terminal.',''); }
+};
+</script>
+</body>
+</html>
