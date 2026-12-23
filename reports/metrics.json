@@ -1,0 +1,15 @@
+{
+  "refund_cv_auc_logreg": 0.7948,
+  "refund_cv_auc_pca5_logreg": 0.6799,
+  "refund_test_auc": 0.7939,
+  "refund_test_accuracy": 0.767,
+  "refund_test_f1": 0.5693,
+  "refund_majority_baseline_accuracy": 0.685,
+  "category_test_accuracy": 1.0,
+  "category_test_macro_f1": 1.0,
+  "unseen_accuracy": 0.95,
+  "unseen_answered_wrongly": 0.05,
+  "unseen_agent_asks_again": 0.05,
+  "urgency_test_accuracy": 0.9945,
+  "urgency_test_macro_f1": 0.9959
+}
